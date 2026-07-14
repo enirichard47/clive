@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>$CLIVE | THE BAG WORKERS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bangers&family=Permanent+Marker&family=Comic+Neue:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <!-- Alpine.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        :root {
+            --pepe-green: #1b2b48;
+            --pepe-dark: #0a111e;
+            --pepe-yellow: #cca43b;
+            --pepe-cream: #f0e0c0;
+            --comic-black: #101010;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        body {
+            background-color: var(--pepe-green);
+            color: white;
+            font-family: 'Comic Neue', cursive;
+            overflow-x: hidden;
+            width: 100vw;
+            max-width: 100vw;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><text y="20" font-size="20">🐱</text></svg>'), auto;
+        }
+
+        h1,
+        h2,
+        h3,
+        .bangers {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .marker {
+            font-family: 'Permanent Marker', cursive;
+        }
+
+        .comic-card {
+            background: white;
+            color: var(--comic-black);
+            border: 4px solid var(--comic-black);
+            box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.9);
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .comic-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 12px 16px 0px rgba(0, 0, 0, 0.9);
+        }
+
+        .btn-main {
+            background: var(--pepe-yellow);
+            color: black;
+            border: 4px solid black;
+            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.9);
+            border-radius: 12px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Bangers', cursive;
+            letter-spacing: 2px;
+        }
+
+        .btn-main:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px rgba(0, 0, 0, 0.9);
+            background: #fff;
+        }
+
+        .btn-main:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.9);
+        }
+
+        .marquee {
+            background: black;
+            color: var(--pepe-yellow);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 12px 0;
+            border-bottom: 4px solid #333;
+        }
+
+        .marquee-inner {
+            display: inline-block;
+            animation: marquee 30s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--pepe-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--pepe-yellow);
+            border: 3px solid var(--pepe-dark);
+            border-radius: 10px;
+        }
+
+        .typing::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .text-glow {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 63, 0.3);
+        }
+
+        /* Elegant Nav Active State */
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--pepe-yellow);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--pepe-yellow) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Preloader Animations */
+        @keyframes loading-bar {
+            0% {
+                width: 0%;
+            }
+
+            40% {
+                width: 60%;
+            }
+
+            100% {
+                width: 100%;
+            }
+        }
+
+        .animate-spin-slow {
+            animation: spin 3s linear infinite;
+        }
+
+        body.loading-active {
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body :class="loading ? 'loading-active' : ''" x-data="{ 
+        loading: true,
+        lightbox: false, 
+        imgSource: '', 
+        faqOpen: null, 
+        mobileMenu: false,
+        activeMemeIndex: 0,
+        memeStack: [
+            { img: 'images/meme1.jpg', title: 'CLIVE IS SO EARLY', angle: '-rotate-3', color: 'bg-[#cca43b]' },
+            { img: 'images/meme2.jpg', title: 'ANSEM TO A BILLION', angle: 'rotate-2', color: 'bg-[#b0d0e0]' },
+            { img: 'images/meme3.jpg', title: 'THE BAG WORKERS', angle: '-rotate-1', color: 'bg-stone-300' },
+            { img: 'images/meme4.jpg', title: 'LOCK IN THE TRENCHES', angle: 'rotate-1', color: 'bg-emerald-200' },
+            { img: 'images/meme5.jpg', title: 'WORK FOR YOUR BAGS', angle: '-rotate-2', color: 'bg-amber-100' },
+            { img: 'images/meme6.jpg', title: 'JEETS ARE CRYING', angle: 'rotate-3', color: 'bg-pink-200' },
+            { img: 'images/meme7.jpg', title: 'CLIVE TO A BILLION', angle: '-rotate-3', color: 'bg-yellow-200' },
+            { img: 'images/meme8.jpg', title: 'THE HARD HAT WAY', angle: 'rotate-2', color: 'bg-stone-300' },
+            { img: 'images/meme9.jpg', title: 'ANSEM WATCHING', angle: '-rotate-1', color: 'bg-[#cca43b]' },
+            { img: 'images/meme10.jpg', title: 'DIP IS DELICIOUS', angle: 'rotate-1', color: 'bg-[#b0d0e0]' },
+            { img: 'images/meme11.jpg', title: 'TRENCH WARFARE', angle: '-rotate-2', color: 'bg-emerald-200' },
+            { img: 'images/meme12.jpg', title: 'NO DAYS OFF', angle: 'rotate-3', color: 'bg-amber-100' },
+            { img: 'images/meme13.jpg', title: 'SOLANA REBELLION', angle: '-rotate-3', color: 'bg-pink-200' },
+            { img: 'images/meme14.jpg', title: 'BAGS LOCKED IN', angle: 'rotate-2', color: 'bg-yellow-200' },
+            { img: 'images/meme15.jpg', title: 'THE MASTER WORKER', angle: '-rotate-1', color: 'bg-stone-300' },
+            { img: 'images/meme16.jpg', title: 'EATING THE DIPS', angle: 'rotate-1', color: 'bg-[#cca43b]' },
+            { img: 'images/meme17.jpg', title: 'CLIVE IS KING', angle: '-rotate-2', color: 'bg-[#b0d0e0]' },
+            { img: 'images/meme18.jpg', title: 'TRENCH LIFE', angle: 'rotate-3', color: 'bg-emerald-200' }
+        ]
+    }" x-init="setTimeout(() => loading = false, 1800)">
+
+    <!-- 0. Epic Preloader -->
+    <div x-show="loading" x-transition.opacity.duration.800ms
+        class="fixed top-0 left-0 w-full h-[100dvh] z-[100] bg-[#0a111e] flex flex-col items-center justify-center border-8 md:border-[16px] border-black box-border">
+        <div class="relative w-24 h-24 md:w-32 md:h-32 mb-8 animate-bounce">
+            <div class="absolute inset-0 bg-[#cca43b] rounded-full blur-[30px] opacity-60 animate-pulse"></div>
+            <img src="images/clive.jpg" alt="Clive Logo"
+                class="relative w-full h-full object-cover rounded-full border-[6px] border-black shadow-[10px_10px_0_rgba(0,0,0,1)] animate-spin-slow">
+        </div>
+        <div class="flex items-center justify-center w-full px-4 text-center">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl bangers text-[#cca43b] drop-shadow-[4px_4px_0_rgba(0,0,0,1)] tracking-widest flex items-center justify-center m-0">
+                <span>LOCKING ALL IN</span><span class="typing inline-block w-8 md:w-12 text-left">...</span>
+            </h2>
+        </div>
+        <div
+            class="w-48 md:w-64 h-6 bg-white rounded-full mt-8 border-4 border-black overflow-hidden relative shadow-[5px_5px_0_rgba(0,0,0,1)]">
+            <div class="absolute top-0 left-0 h-full bg-[#cca43b] animate-[loading-bar_1.8s_ease-in-out_forwards]">
+                <div
+                    class="w-full h-full bg-[linear-gradient(45deg,rgba(255,255,255,0.2)25%,transparent_25%,transparent_50%,rgba(255,255,255,0.2)50%,rgba(255,255,255,0.2)75%,transparent_75%,transparent)] bg-[length:20px_20px]">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Marquee Header -->
+    <div class="marquee relative z-[60]">
+        <div class="marquee-inner bangers text-2xl">
+            🚀 $CLIVE IS EATING THE DIP! 🚀 ANSEM TO A BILLION, CLIVE TO THE MOON! 🚀 THE TRENCHES ARE ALIVE! 🚀 0% TAX 🚀 PUMP IT LOUDER! 🚀 $CLIVE IS EATING THE DIP! 🚀 LOCK ALL IN 🔥 🚀
+        </div>
+    </div>
+
+    <!-- 1.5 Header / Nav -->
+    <header
+        class="sticky top-0 z-50 bg-[#0a111e]/90 backdrop-blur-lg border-b-4 border-black shadow-[0_10px_20px_rgba(0,0,0,0.3)] transition-all overflow-visible">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center h-[80px]">
+            <a href="#"
+                class="flex items-center gap-3 drop-shadow-[2px_2px_0_rgba(0,0,0,1)] hover:scale-105 transition-transform group">
+                <img src="images/clive.jpg" alt="Clive Logo"
+                    class="w-12 h-12 object-cover rounded-full border-2 border-white shadow-[2px_2px_0_rgba(0,0,0,1)] group-hover:rotate-12 transition-transform">
+                <span class="text-4xl bangers text-[#cca43b] uppercase"><span class="text-white">$CLIVE</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex gap-6 md:p-10 marker text-2xl h-full items-center">
+                <a href="#about"
+                    class="nav-link text-white hover:text-[#cca43b] hover:-translate-y-1 transition-all drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">Lore</a>
+                <a href="#stats"
+                    class="nav-link text-white hover:text-[#cca43b] hover:-translate-y-1 transition-all drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">Radar</a>
+                <a href="#tokenomics"
+                    class="nav-link text-white hover:text-[#cca43b] hover:-translate-y-1 transition-all drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">Cliveonomics</a>
+                <a href="#meme-generator"
+                    class="nav-link text-white hover:text-[#cca43b] hover:-translate-y-1 transition-all drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">Meme Generator</a>
+                <a href="#louvre"
+                    class="nav-link text-white hover:text-[#cca43b] hover:-translate-y-1 transition-all drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">The Louvre</a>
+                <a href="#buy"
+                    class="nav-link text-white hover:text-[#cca43b] hover:-translate-y-1 transition-all drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">Buy</a>
+            </nav>
+
+            <!-- Desktop Button -->
+            <div class="hidden lg:flex gap-4">
+                <a href="#buy" class="btn-main px-8 py-3 text-3xl">Buy Now</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button
+                class="lg:hidden text-white text-4xl hover:text-[#cca43b] transition-colors drop-shadow-[2px_2px_0_rgba(0,0,0,1)]"
+                @click="mobileMenu = !mobileMenu">☰</button>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div x-show="mobileMenu" x-collapse.duration.300ms
+            class="lg:hidden bg-[#0a111e] border-t-2 border-black border-b-4 absolute w-full left-0 origin-top shadow-2xl">
+            <div class="flex flex-col items-center py-6 gap-6 marker text-3xl">
+                <a href="#about" @click="mobileMenu = false"
+                    class="nav-link text-white hover:text-[#cca43b] drop-shadow-[2px_2px_0_rgba(0,0,0,1)] w-full text-center py-2">Lore</a>
+                <a href="#stats" @click="mobileMenu = false"
+                    class="nav-link text-white hover:text-[#cca43b] drop-shadow-[2px_2px_0_rgba(0,0,0,1)] w-full text-center py-2">Radar</a>
+                <a href="#tokenomics" @click="mobileMenu = false"
+                    class="nav-link text-white hover:text-[#cca43b] drop-shadow-[2px_2px_0_rgba(0,0,0,1)] w-full text-center py-2">Cliveonomics</a>
+                <a href="#meme-generator" @click="mobileMenu = false"
+                    class="nav-link text-white hover:text-[#cca43b] drop-shadow-[2px_2px_0_rgba(0,0,0,1)] w-full text-center py-2">Meme Generator</a>
+                <a href="#louvre" @click="mobileMenu = false"
+                    class="nav-link text-white hover:text-[#cca43b] drop-shadow-[2px_2px_0_rgba(0,0,0,1)] w-full text-center py-2">The Louvre</a>
+                <a href="#buy" @click="mobileMenu = false"
+                    class="nav-link text-white hover:text-[#cca43b] drop-shadow-[2px_2px_0_rgba(0,0,0,1)] w-full text-center py-2">How
+                    to Buy</a>
+                <a href="#buy" @click="mobileMenu = false" class="btn-main px-12 py-4 text-3xl mt-4 z-10 relative">Buy
+                    Now</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home"
+        class="relative min-h-[calc(100vh-80px)] flex items-center justify-center pt-10 pb-20 overflow-hidden bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#1b2b48] via-[#0f192b] to-[#0a111e]">
+        <!-- Floating shapes background -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+            <div
+                class="absolute top-6 md:p-10 left-10 w-24 h-24 md:w-32 md:h-32 bg-[#cca43b] rounded-full mix-blend-overlay blur-xl animate-pulse">
+            </div>
+            <div class="absolute bottom-20 right-20 w-48 md:w-64 h-64 bg-[#1b2b48] rounded-full mix-blend-overlay blur-3xl animate-pulse"
+                style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="container mx-auto px-6 grid lg:grid-cols-2 items-center gap-8 md:gap-16 relative z-10 w-full">
+            <div data-aos="fade-right" class="text-center lg:text-left flex flex-col items-center lg:items-start">
+                <p class="text-[#cca43b] bangers text-3xl tracking-widest drop-shadow-md mb-2">THE TRENCH REBELLION</p>
+                <h1
+                    class="text-[3.5rem] sm:text-[4rem] md:text-[6rem] lg:text-[7.2rem] mb-2 text-white drop-shadow-[5px_5px_0_rgba(0,0,0,1)] leading-none text-glow uppercase">
+                    $CLIVE <span class="inline-block h-[0.8em] w-[6px] md:w-[8px] bg-red-500 mx-3 md:mx-6 align-middle drop-shadow-[0_0_15px_rgba(239,68,68,0.8)] rounded-full select-none"></span> <span class="text-[#cca43b]">BAG WORKERS</span>
+                </h1>
+                <p
+                    class="marker text-xl md:text-2xl lg:text-3xl mb-10 text-black bg-white/90 backdrop-blur border-4 border-black rounded-xl inline-block px-6 py-3 shadow-[6px_6px_0_rgba(0,0,0,1)] transform -rotate-2">
+                    A simple bagworker changed his life with one post
+                </p>
+                <div class="w-full max-w-2xl mb-8 font-['Playfair_Display'] italic tracking-wide">
+                    <div class="block w-full max-w-2xl mx-auto lg:mx-0 border-2 border-[#cca43b]/60 bg-gradient-to-r from-[#1b2b48]/60 to-black/60 backdrop-blur-md rounded-2xl p-2 mb-8 shadow-[0_10px_40px_rgba(204,164,59,0.2)]">
+                        <a href="https://x.com/clive_99/status/2070607672785744258" target="_blank" class="block relative group overflow-hidden rounded-xl border border-white/5 shadow-lg w-full">
+                            <img src="images/tweet.png" alt="Clive X Post - Ansem should launch his own token on pump fun" class="w-full h-auto object-contain transition-transform duration-500 group-hover:scale-[1.02]">
+                            <!-- Overlay Hover Effect -->
+                            <div class="absolute inset-0 bg-[#cca43b]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                                <span class="bg-black/90 text-white font-sans text-xs md:text-sm font-bold py-2.5 px-5 rounded-full border border-[#cca43b]/60 shadow-[0_0_20px_rgba(204,164,59,0.4)] tracking-wide transition-all duration-300 group-hover:scale-105">
+                                    View Post on X ↗
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                    <p class="text-xl md:text-2xl text-amber-100 max-w-2xl leading-relaxed drop-shadow-lg font-serif">
+                        Bagworking is a lost art and we're making it great again
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-6">
+                    <a href="#buy" class="btn-main px-8 py-4 md:px-12 md:py-5 text-2xl md:text-4xl whitespace-nowrap">Buy Now</a>
+                    <a href="#chart" class="btn-main px-8 py-4 md:px-12 md:py-5 text-2xl md:text-4xl bg-black text-white hover:text-black">Chart</a>
+                </div>
+            </div>
+            <div data-aos="zoom-in" data-aos-duration="1200" class="relative flex justify-center lg:justify-end">
+                <div
+                    class="absolute inset-0 bg-[#cca43b] rounded-full blur-[100px] opacity-40 animate-pulse translate-y-10">
+                </div>
+                <img src="images/hero.jpg" alt="Hero Meme"
+                    class="w-full max-w-xl lg:max-w-2xl xl:max-w-3xl mx-auto drop-shadow-[0_40px_35px_rgba(0,0,0,0.6)] transform hover:scale-105 hover:-translate-y-4 transition duration-500 relative z-10 border-8 border-black rounded-3xl comic-card object-cover aspect-square">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. About / Lore Section -->
+    <section id="about" class="py-16 md:py-32 bg-[#fafafa] text-black border-y-8 border-black relative">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-8 md:gap-16 items-center max-w-7xl mx-auto">
+                <div class="lg:w-1/2 w-full relative" data-aos="fade-right">
+                    <div
+                        class="absolute inset-0 bg-[#cca43b] translate-x-4 translate-y-4 border-4 border-black rounded-3xl opacity-100 shadow-[4px_4px_0_rgba(0,0,0,1)]">
+                    </div>
+                    <img src="images/hero2.jpg"
+                        class="relative w-full aspect-[4/3] object-cover border-4 border-black rounded-3xl shadow-[8px_8px_0_rgba(0,0,0,1)] hover:scale-[1.02] transition-transform z-10 bg-white"
+                        alt="Pepe History">
+                </div>
+                <div class="lg:w-1/2 w-full flex flex-col justify-center" data-aos="fade-left">
+                    <h2 class="text-5xl md:text-7xl mb-8 drop-shadow-[3px_3px_0_rgba(0,0,0,0.2)]">THE LORE OF THE <span
+                            class="text-[#cca43b]">BAG WORKERS</span></h2>
+                    <p class="text-2xl mb-8 font-bold leading-relaxed text-gray-800">
+                        In a world filled with endless hype and noise, a simple bagworker changed his life forever with just one post. It didn't take high-tech tools or complicated strategies—only true commitment to the grind.
+                    </p>
+                    <div class="comic-card p-6 md:p-8 bg-yellow-50 mb-8 border-4 border-black border-dashed">
+                        <p class="marker text-2xl leading-relaxed">"Bagworking is a lost art and we're making it great again. It is about locking in, supporting the community, and working for your bags."</p>
+                    </div>
+
+                    <!-- Mini Highlights Carousel -->
+                    <div x-data="{ slide: 0 }"
+                        class="relative overflow-hidden h-28 bg-white border-4 border-black rounded-2xl p-4 shadow-[6px_6px_0_rgba(0,0,0,1)]">
+                        <div class="absolute w-full h-full left-0 top-0 transition-transform duration-500 ease-in-out px-4 flex flex-col"
+                            :style="`transform: translateY(-${slide * 100}%)`">
+                            <div class="h-28 flex items-center shrink-0 font-bold text-[#1b2b48] text-2xl md:text-3xl">
+                                <span class="mr-4 text-4xl">🟢</span> KOLs & Bagworkers Unite.
+                            </div>
+                            <div class="h-28 flex items-center shrink-0 font-bold text-[#1b2b48] text-2xl md:text-3xl">
+                                <span class="mr-4 text-4xl">🔥</span> 100% Locked in the Trenches.
+                            </div>
+                            <div class="h-28 flex items-center shrink-0 font-bold text-[#1b2b48] text-2xl md:text-3xl">
+                                <span class="mr-4 text-4xl">👑</span> Fight the Turbo Jeets.
+                            </div>
+                        </div>
+                        <div class="hidden">
+                            <template x-init="setInterval(() => slide = (slide + 1) % 3, 3000)"></template>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Live Chart + Stats -->
+    <section id="stats" class="py-16 md:py-32 bg-[#0a111e] relative border-b-8 border-black">
+        <div
+            class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMDUiLz4KPC9zdmc+')] opacity-20 hover:opacity-10 transition-opacity">
+        </div>
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <h2 class="text-7xl text-center mb-20 text-[#cca43b] drop-shadow-[4px_4px_0_rgba(0,0,0,1)] text-glow">LIVE
+                TRENCH RADAR</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 md:p-10 mb-20">
+                <div class="comic-card p-6 md:p-8 text-center bg-white flex flex-col justify-center min-h-[160px]"
+                    data-aos="flip-left" data-aos-duration="800">
+                    <p class="text-lg font-black uppercase text-gray-500 tracking-wider mb-2">Price USD</p>
+                    <h3 id="stat-price" class="text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl text-[#cca43b] break-all select-all font-sans font-bold leading-normal">...</h3>
+                </div>
+                <div class="comic-card p-6 md:p-8 text-center bg-white flex flex-col justify-center min-h-[160px]"
+                    data-aos="flip-left" data-aos-duration="800" data-aos-delay="100">
+                    <p class="text-lg font-black uppercase text-gray-500 tracking-wider mb-2">Market Cap</p>
+                    <h3 id="stat-mcap" class="text-2xl sm:text-3xl md:text-3xl lg:text-2xl xl:text-3xl text-blue-500 break-all select-all font-sans font-bold leading-normal">...</h3>
+                </div>
+                <div class="comic-card p-6 md:p-8 text-center bg-white flex flex-col justify-center min-h-[160px]"
+                    data-aos="flip-left" data-aos-duration="800" data-aos-delay="200">
+                    <p class="text-lg font-black uppercase text-gray-500 tracking-wider mb-2">Holders</p>
+                    <h3 id="stat-holders" class="text-3xl md:text-4xl lg:text-5xl text-purple-500">N/A</h3>
+                </div>
+                <div class="comic-card p-6 md:p-8 text-center bg-white flex flex-col justify-center min-h-[160px]"
+                    data-aos="flip-left" data-aos-duration="800" data-aos-delay="300">
+                    <p class="text-lg font-black uppercase text-gray-500 tracking-wider mb-2">Liquidity</p>
+                    <h3 id="stat-liquidity" class="text-3xl md:text-4xl lg:text-5xl text-red-500">PUMPFUN 🔥</h3>
+                </div>
+            </div>
+
+            <!-- Dexscreener Embed -->
+            <div id="chart"
+                class="comic-card p-2 bg-black border-8 rounded-3xl overflow-hidden shadow-[12px_12px_0_rgba(0,0,0,1)] h-[500px] lg:h-[700px] w-full relative"
+                data-aos="fade-up">
+                <iframe class="absolute inset-0 w-full h-full rounded-2xl"
+                    src="https://dexscreener.com/solana/HEU5mPDm5jCyn4AjQKjvWuvttACKvitgpAdwfmu2DoiA?embed=1&theme=dark"
+                    frameborder="0">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Token Mechanics -->
+    <section id="tokenomics" class="py-16 md:py-32 bg-[#f0e0c0] text-black border-b-8 border-black overflow-hidden">
+        <div class="container mx-auto px-6 text-center max-w-7xl">
+            <h2 class="text-5xl md:text-7xl lg:text-[6rem] mb-24 drop-shadow-[4px_4px_0_rgba(255,255,255,1)]" data-aos="zoom-in">
+                <span class="underline decoration-wavy decoration-[#1b2b48]">CLIVEONOMICS</span>
+            </h2>
+            <div class="flex flex-wrap justify-center gap-12 lg:gap-20">
+                <!-- Card 1 -->
+                <div class="relative group w-56 h-40 md:h-56 md:w-72 md:h-72" data-aos="fade-up" data-aos-duration="1000">
+                    <div
+                        class="absolute inset-0 bg-[#1b2b48] rounded-full blur-[40px] opacity-0 group-hover:opacity-40 transition-opacity duration-300">
+                    </div>
+                    <div
+                        class="w-56 h-40 md:h-56 md:w-72 md:h-72 rounded-full border-[6px] md:border-[10px] border-black bg-white flex flex-col items-center justify-center p-6 transform group-hover:-translate-y-4 group-hover:rotate-[15deg] group-hover:scale-110 shadow-[15px_15px_0_rgba(0,0,0,1)] transition-all duration-500 ease-out z-10 relative">
+                        <span
+                            class="text-6xl mb-4 drop-shadow-md transform group-hover:scale-125 transition-transform duration-300">💎</span>
+                        <h4 class="text-4xl font-bold bangers tracking-widest text-[#1b2b48]">1 BILLION</h4>
+                        <p class="text-xl font-bold mt-2 uppercase text-gray-500">Total Supply</p>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="relative group w-56 h-40 md:h-56 md:w-72 md:h-72" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+                    <div
+                        class="absolute inset-0 bg-[#cca43b] rounded-full blur-[40px] opacity-0 group-hover:opacity-40 transition-opacity duration-300">
+                    </div>
+                    <div
+                        class="w-56 h-40 md:h-56 md:w-72 md:h-72 rounded-full border-[6px] md:border-[10px] border-black bg-[#cca43b] flex flex-col items-center justify-center p-6 transform group-hover:-translate-y-4 group-hover:-rotate-[15deg] group-hover:scale-110 shadow-[15px_15px_0_rgba(0,0,0,1)] transition-all duration-500 ease-out z-10 relative">
+                        <span
+                            class="text-6xl mb-4 drop-shadow-md transform group-hover:scale-125 transition-transform duration-300">🔥</span>
+                        <h4
+                            class="text-4xl font-bold bangers tracking-widest text-white drop-shadow-[2px_2px_0_rgba(0,0,0,1)]">
+                            100% BURNT</h4>
+                        <p
+                            class="text-xl font-bold mt-2 uppercase text-[#0a111e] border-t-2 border-[#0a111e] pt-1 mt-1">
+                            Liquidity Pool</p>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="relative group w-56 h-40 md:h-56 md:w-72 md:h-72" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                    <div
+                        class="absolute inset-0 bg-red-600 rounded-full blur-[40px] opacity-0 group-hover:opacity-40 transition-opacity duration-300">
+                    </div>
+                    <div
+                        class="w-56 h-40 md:h-56 md:w-72 md:h-72 rounded-full border-[6px] md:border-[10px] border-black bg-white flex flex-col items-center justify-center p-6 transform group-hover:-translate-y-4 group-hover:rotate-[15deg] group-hover:scale-110 shadow-[15px_15px_0_rgba(0,0,0,1)] transition-all duration-500 ease-out z-10 relative">
+                        <span
+                            class="text-6xl mb-4 drop-shadow-md transform group-hover:scale-125 transition-transform duration-300">🚫</span>
+                        <h4 class="text-4xl font-bold bangers tracking-widest text-red-600">0% TAX</h4>
+                        <p class="text-xl font-bold mt-2 uppercase text-gray-500">Buy & Sell</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 6. Meme Stack Gallery (Clive's Trench Stack) -->
+    <section class="py-16 md:py-32 bg-[#13223f] border-y-8 border-black overflow-hidden relative">
+        <div class="absolute inset-0 bg-black opacity-10"
+            style="background-image: radial-gradient(circle, #fff 3px, transparent 3px); background-size: 40px 40px;">
+        </div>
+
+        <div class="container mx-auto px-6 max-w-5xl relative z-10">
+            <h2 class="text-5xl md:text-7xl lg:text-[6rem] text-center mb-6 drop-shadow-[5px_5px_0_rgba(0,0,0,1)] text-[#cca43b]"
+                data-aos="fade-down">TRENCH MEME STACK
+            </h2>
+            <p class="text-center text-white text-2xl font-bold mb-16 marker max-w-2xl mx-auto drop-shadow-md"
+                data-aos="fade-up">Every bagworker knows the grind. Browse the trenches.</p>
+
+            <!-- Stack Container Wrapper -->
+            <div class="relative max-w-5xl mx-auto">
+
+                <!-- Decorative Elements -->
+                <!-- Sticky Note 1 -->
+                <div
+                    class="absolute -top-12 -left-12 lg:-left-24 z-20 w-40 h-40 bg-yellow-100 shadow-md transform -rotate-12 cursor-pointer hover:rotate-0 transition-transform flex items-center justify-center text-center p-4 comic-card">
+                    <p class="marker text-xl text-black">"LOCK IN THE TRENCHES"</p>
+                </div>
+                <!-- Sticky Note 2 -->
+                <div
+                    class="absolute -bottom-16 -right-10 lg:-right-20 z-0 w-48 h-48 bg-[#ff99c8] shadow-md transform rotate-12 cursor-pointer hover:scale-110 transition-transform flex flex-col items-center justify-center text-center p-4 comic-card">
+                    <div
+                        class="w-12 h-4 bg-[#e0e0e0]/70 absolute top-[-10px] transform rotate-3 z-30 opacity-80 backdrop-blur-sm -translate-y-1">
+                    </div>
+                    <p class="marker text-2xl text-black border-red-500 border-4 rounded-full px-4 rotate-[-10deg]">
+                        HODL & WORK</p>
+                </div>
+                <!-- Scrap Paper 1 -->
+                <div
+                    class="absolute top-1/2 -right-16 lg:-right-32 z-20 w-32 h-20 bg-gray-50 shadow-sm border border-gray-200 transform rotate-[15deg] rotate-y-[-10deg] flex items-center justify-center p-2 opacity-90 hidden md:flex">
+                    <div
+                        class="w-8 h-4 bg-yellow-900/40 absolute left-[-15px] transform -rotate-12 z-30 mix-blend-multiply rounded opacity-40">
+                    </div>
+                    <p class="marker text-sm text-red-600 line-through">TURBO JEETS</p>
+                </div>
+
+                <!-- Stack Container -->
+                <div class="relative h-[400px] md:h-[550px] w-full max-w-4xl mx-auto mb-16 perspective-[1000px] mt-10">
+                    <template x-for="(meme, index) in memeStack" :key="index">
+                        <div class="absolute inset-0 comic-card bg-white p-4 pb-14 lg:pb-16 shadow-[8px_8px_0_rgba(0,0,0,1)] transition-all duration-700 ease-in-out cursor-pointer group"
+                            :class="[
+                            index < activeMemeIndex ? '-translate-x-[120%] opacity-0 rotate-[-20deg] scale-90 pointer-events-none' : meme.angle,
+                            activeMemeIndex === index ? 'hover:scale-[1.02] shadow-[15px_15px_0_rgba(0,0,0,1)]' : 'scale-[0.98]'
+                        ]" :style="`z-index: ${50 - index};`" @click="imgSource = meme.img; lightbox = true"
+                            x-show="index >= activeMemeIndex - 1">
+
+                            <!-- Pinned Thumbtack Base -->
+                            <div
+                                class="absolute -top-4 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none group-hover:-translate-y-1 transition-transform">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-red-600 border-4 border-black shadow-[2px_2px_0_rgba(0,0,0,1)] inset-shadow-inner flex items-center justify-center">
+                                    <div class="w-2 h-2 rounded-full bg-red-800"></div>
+                                </div>
+                                <!-- Pin shadow -->
+                                <div
+                                    class="absolute w-1 h-3 bg-black opacity-50 top-full left-1/2 transform -translate-x-1/2 rounded-full">
+                                </div>
+                            </div>
+
+                            <!-- Image Frame -->
+                            <div
+                                class="relative w-full h-[88%] md:h-[90%] border-4 border-black overflow-hidden bg-gray-100 transition-transform duration-300 shadow-inner">
+                                <img :src="meme.img" class="w-full h-full object-cover">
+                            </div>
+
+                            <!-- Label Overlay -->
+                            <div
+                                class="absolute bottom-3 left-1/2 transform -translate-x-1/2 w-4/5 md:w-1/2 group-hover:scale-110 transition-transform duration-300">
+                                <p class="text-center marker text-xl py-1 md:py-2 border-border-black font-bold uppercase drop-shadow-sm border-2 border-black"
+                                    :class="meme.color" x-text="meme.title"></p>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Interactive Gallery Controls -->
+                <div class="flex justify-center items-center gap-6 md:p-8 relative z-50">
+                    <button @click="activeMemeIndex = activeMemeIndex > 0 ? activeMemeIndex - 1 : memeStack.length - 1"
+                        class="btn-main px-6 py-4 rounded-full flex items-center justify-center border-4 border-black text-3xl group bg-white hover:bg-yellow-300 transition-colors shadow-[6px_6px_0_rgba(0,0,0,1)]">
+                        <span class="transform group-hover:-translate-x-2 transition-transform">⬅️</span>
+                    </button>
+
+                    <div
+                        class="text-white text-3xl bangers tracking-widest bg-black px-6 py-2 border-4 border-[#cca43b] rounded-xl shadow-[4px_4px_0_rgba(204,164,59,1)]">
+                        <span x-text="activeMemeIndex + 1"></span> / <span x-text="memeStack.length"></span>
+                    </div>
+
+                    <button @click="activeMemeIndex = activeMemeIndex < memeStack.length - 1 ? activeMemeIndex + 1 : 0"
+                        class="btn-main px-6 py-4 rounded-full flex items-center justify-center border-4 border-black text-3xl group bg-[#cca43b] hover:bg-white transition-colors shadow-[6px_6px_0_rgba(0,0,0,1)]">
+                        <span class="transform group-hover:translate-x-2 transition-transform">➡️</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6.5 Trench Meme Generator Section -->
+    <section id="meme-generator" class="py-16 md:py-32 bg-[#fafafa] text-black border-y-8 border-black relative overflow-hidden">
+        <div class="container mx-auto px-6 max-w-6xl relative z-10">
+            <h2 class="text-5xl md:text-7xl lg:text-[6rem] text-center mb-6 drop-shadow-[4px_4px_0_rgba(0,0,0,0.1)]">
+                TRENCH MEME GENERATOR
+            </h2>
+            <p class="text-center text-gray-700 text-2xl font-bold mb-16 marker max-w-2xl mx-auto">
+                Create your own $CLIVE bagworker memes. Work for your bags!
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <!-- Left: Canvas Area -->
+                <div class="lg:col-span-6 flex flex-col items-center">
+                    <div class="relative w-full max-w-[500px] border-8 border-black bg-white rounded-3xl overflow-hidden shadow-[12px_12px_0_rgba(0,0,0,1)]">
+                        <canvas id="memeCanvas" width="600" height="600" class="w-full h-auto cursor-pointer block select-none touch-none"></canvas>
+                        <!-- Selected Sticker Info overlay -->
+                        <div id="stickerHelperText" class="absolute bottom-2 left-2 right-2 bg-black/80 text-white text-sm py-1.5 px-3 rounded-lg text-center pointer-events-none marker hidden">
+                            Drag the sticker or use sliders to scale & rotate.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Controls Area -->
+                <div class="lg:col-span-6 comic-card p-6 md:p-8 bg-[#f0e0c0] border-4 border-black w-full">
+                    <h3 class="text-3xl bangers text-[#1b2b48] mb-6 uppercase tracking-wider">Meme Factory</h3>
+                    
+                    <!-- 1. Template Select -->
+                    <div class="mb-6">
+                        <label class="block text-xl font-bold mb-2 uppercase">1. Choose Template</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="setMemeTemplate('logo')" class="btn-main py-2 text-sm sm:text-base md:text-lg bg-white hover:bg-[#cca43b] px-2">CLIVE LOGO</button>
+                            <button onclick="setMemeTemplate('hero')" class="btn-main py-2 text-sm sm:text-base md:text-lg bg-white hover:bg-[#cca43b] px-2">BAGWORKERS</button>
+                            <button onclick="setMemeTemplate('hero2')" class="btn-main py-2 text-sm sm:text-base md:text-lg bg-white hover:bg-[#cca43b] px-2">TRENCH LIFE</button>
+                            <label class="btn-main py-2 text-sm sm:text-base md:text-lg bg-[#cca43b] text-white flex items-center justify-center cursor-pointer hover:bg-black hover:text-white transition-colors">
+                                UPLOAD
+                                <input type="file" id="memeUpload" class="hidden" accept="image/*" onchange="uploadCustomTemplate(this)" />
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 2. Text Input -->
+                    <div class="mb-6 space-y-4">
+                        <div>
+                            <label class="block text-xl font-bold mb-2 uppercase">2. Top Text</label>
+                            <input type="text" id="topText" oninput="drawMeme()" placeholder="TOP TEXT HERE" class="w-full p-3 border-4 border-black rounded-xl text-xl font-mono" />
+                        </div>
+                        <div>
+                            <label class="block text-xl font-bold mb-2 uppercase">3. Bottom Text</label>
+                            <input type="text" id="bottomText" oninput="drawMeme()" placeholder="BOTTOM TEXT HERE" class="w-full p-3 border-4 border-black rounded-xl text-xl font-mono" />
+                        </div>
+                    </div>
+
+                    <!-- 3. Sticker Selection -->
+                    <div class="mb-6">
+                        <label class="block text-xl font-bold mb-2 uppercase">4. Add Stickers</label>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="addMemeSticker('👷')" class="btn-main px-4 py-2 text-2xl bg-white hover:bg-[#cca43b]">👷 Hard Hat</button>
+                            <button onclick="addMemeSticker('😎')" class="btn-main px-4 py-2 text-2xl bg-white hover:bg-[#cca43b]">😎 Shades</button>
+                            <button onclick="addMemeSticker('💰')" class="btn-main px-4 py-2 text-2xl bg-white hover:bg-[#cca43b]">💰 Bag</button>
+                            <button onclick="addMemeSticker('🔥')" class="btn-main px-4 py-2 text-2xl bg-white hover:bg-[#cca43b]">🔥 Fire</button>
+                            <button onclick="addMemeSticker('🐱')" class="btn-main px-4 py-2 text-2xl bg-white hover:bg-[#cca43b]">🐱 Clive</button>
+                            <button onclick="addMemeSticker('🚫')" class="btn-main px-4 py-2 text-2xl bg-white hover:bg-[#cca43b]">🚫 No Jeets</button>
+                            <button onclick="addMemeSticker('🔴')" class="btn-main px-4 py-2 text-2xl bg-white hover:bg-[#cca43b]">🔴 Laser Eyes</button>
+                        </div>
+                    </div>
+
+                    <!-- 4. Selected Sticker Editor -->
+                    <div id="stickerEditorPanel" class="mb-6 p-4 border-4 border-dashed border-black rounded-xl bg-white/50 hidden">
+                        <label class="block text-xl font-bold mb-2 uppercase text-[#1b2b48]">Edit Selected Sticker (<span id="selectedStickerEmoji"></span>)</label>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="flex justify-between font-bold">Size: <span id="stickerSizeVal">80px</span></label>
+                                <input type="range" id="stickerSizeRange" min="20" max="250" value="80" oninput="updateStickerProperties()" class="w-full accent-black" />
+                            </div>
+                            <div>
+                                <label class="flex justify-between font-bold">Rotation: <span id="stickerRotateVal">0°</span></label>
+                                <input type="range" id="stickerRotateRange" min="0" max="360" value="0" oninput="updateStickerProperties()" class="w-full accent-black" />
+                            </div>
+                            <div class="flex gap-4">
+                                <button onclick="deleteSelectedSticker()" class="btn-main px-6 py-2 bg-red-500 text-white text-lg">DELETE STICKER</button>
+                                <button onclick="deselectSticker()" class="btn-main px-6 py-2 bg-gray-500 text-white text-lg">DESELECT</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Actions -->
+                    <div class="flex gap-4 mt-8">
+                        <button onclick="downloadMeme()" class="btn-main flex-1 py-4 text-3xl bg-[#cca43b] text-black hover:bg-black hover:text-white transition-colors">DOWNLOAD MEME</button>
+                        <button onclick="clearMemeCanvas()" class="btn-main px-6 py-4 bg-black text-white hover:bg-white hover:text-black transition-colors">RESET</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. The Louvre Section -->
+    <section id="louvre" class="py-16 md:py-32 bg-[#121214] text-white relative border-b-8 border-black overflow-hidden">
+        <!-- Spotlight glow effect on the wall -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#cca43b]/10 rounded-full blur-[120px] pointer-events-none"></div>
+        
+        <div class="container mx-auto px-6 max-w-6xl relative z-10">
+            <h2 class="text-5xl md:text-7xl lg:text-[6rem] text-center mb-16 drop-shadow-[4px_4px_0_rgba(0,0,0,0.8)] text-white">
+                THE <span class="text-[#cca43b]">LOUVRE</span>
+            </h2>
+
+            <div class="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-16">
+                <!-- Framed Painting with Picture Light -->
+                <div class="relative w-full lg:w-3/5" data-aos="fade-right">
+                    <!-- Spot Light/Picture Light Fixture (Visual Only) -->
+                    <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-40 h-3 bg-gradient-to-r from-gray-700 via-yellow-600 to-gray-700 rounded-full border border-black shadow-md z-20 flex items-center justify-center">
+                        <div class="w-32 h-1 bg-yellow-300 blur-[2px] opacity-80"></div>
+                    </div>
+                    <!-- Light stem -->
+                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-1.5 h-3 bg-gray-600 z-10 border-x border-black"></div>
+                    
+                    <!-- Frame -->
+                    <div class="border-[12px] md:border-[20px] border-double border-[#cca43b] bg-black p-1 md:p-2 shadow-[0_30px_60px_rgba(0,0,0,0.8)] rounded-md hover:scale-[1.01] transition-transform duration-500">
+                        <!-- Inner Matte border -->
+                        <div class="border-4 border-black bg-stone-900 p-2 md:p-4">
+                            <img src="images/louvre.jpg" alt="Clive Louvre Masterpiece" class="w-full h-auto object-cover rounded shadow-inner">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Museum Info Card Plaque -->
+                <div class="w-full lg:w-2/5 flex flex-col justify-center items-center lg:items-start" data-aos="fade-left">
+                    <div class="bg-white text-black border-4 border-black p-6 md:p-8 rounded-xl shadow-[8px_8px_0_rgba(0,0,0,1)] max-w-md w-full relative">
+                        <!-- Tiny red dot (sold sticker) -->
+                        <div class="absolute -top-3 -right-3 w-8 h-8 rounded-full bg-red-600 border-4 border-black flex items-center justify-center shadow-md cursor-help" title="Sold to the Bagworkers"></div>
+                        
+                        <div class="border-b-2 border-black/20 pb-4 mb-4">
+                            <h3 class="text-3xl bangers text-[#cca43b] tracking-wide mb-1">ANSEM ACKNOWLEDGES CLIVE</h3>
+                            <p class="text-sm font-sans text-gray-500 font-bold uppercase tracking-wider">Twitter Post, 2026</p>
+                        </div>
+                        <div class="space-y-4 marker text-lg md:text-xl text-gray-800 leading-relaxed">
+                            <p>
+                                This Twitter thread shows the exact moment Ansem recognized Clive's hard work, confirming that the $CLIVE project was Clive's idea from the start.
+                            </p>
+                            <p class="italic text-gray-600 border-l-4 border-[#cca43b] pl-3">
+                                "of course it was his idea"
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-gray-200 text-xs text-gray-400 font-sans flex justify-between items-center">
+                            <span>Catalog No. #2071</span>
+                            <span class="font-bold text-black uppercase tracking-wider">Hangs Permanently</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Social Proof (Satire News) -->
+    <section class="py-12 md:py-24 bg-[#0a111e] overflow-hidden border-b-8 border-black">
+        <h2
+            class="text-5xl lg:text-6xl text-center text-[#cca43b] mb-16 drop-shadow-[2px_2px_0_rgba(255,255,255,0.2)]">
+            TRENCH RUMORS</h2>
+        <div class="flex gap-6 md:p-10 px-4 animate-[marquee_25s_linear_infinite] whitespace-nowrap items-center h-full">
+            <div class="inline-block comic-card p-6 md:p-10 min-w-[400px] bg-white transform rotate-1 hover:rotate-0">
+                <h4
+                    class="font-bold border-b-4 border-black mb-4 uppercase text-2xl bangers tracking-widest text-red-600">
+                    The Degen Times</h4>
+                <p class="text-xl marker text-gray-800 whitespace-normal leading-relaxed">"Local bagworker retires after holding $CLIVE for 48 hours: 'I read the room,' he claims."</p>
+            </div>
+            <div class="inline-block comic-card p-6 md:p-10 min-w-[400px] bg-yellow-50 transform -rotate-1 hover:rotate-0">
+                <h4
+                    class="font-bold border-b-4 border-black mb-4 uppercase text-2xl bangers tracking-widest text-blue-600">
+                    Jeet Weekly</h4>
+                <p class="text-xl marker text-gray-800 whitespace-normal leading-relaxed">"Turbo jeets in absolute shambles as Bagworkers refuse to sell the dip and keep grinding."</p>
+            </div>
+            <div class="inline-block comic-card p-6 md:p-10 min-w-[400px] bg-white transform rotate-2 hover:rotate-0">
+                <h4
+                    class="font-bold border-b-4 border-black mb-4 uppercase text-2xl bangers tracking-widest text-amber-600">
+                    Wall St. Memes</h4>
+                <p class="text-xl marker text-gray-800 whitespace-normal leading-relaxed">"KOLs and Bagworkers form official alliance to push $CLIVE past $200M market cap."</p>
+            </div>
+            <div class="inline-block comic-card p-6 md:p-10 min-w-[400px] bg-yellow-50 transform -rotate-2 hover:rotate-0">
+                <h4
+                    class="font-bold border-b-4 border-black mb-4 uppercase text-2xl bangers tracking-widest text-purple-600">
+                    CNN (Fake)</h4>
+                <p class="text-xl marker text-gray-800 whitespace-normal leading-relaxed">"Ansem's Clive officially declared the mascot of the Solana trenches."</p>
+            </div>
+            <!-- Duplicates to make marquee smooth -->
+            <div class="inline-block comic-card p-6 md:p-10 min-w-[400px] bg-white transform rotate-1 hover:rotate-0">
+                <h4
+                    class="font-bold border-b-4 border-black mb-4 uppercase text-2xl bangers tracking-widest text-red-600">
+                    The Degen Times</h4>
+                <p class="text-xl marker text-gray-800 whitespace-normal leading-relaxed">"Local bagworker retires after holding $CLIVE for 48 hours: 'I read the room,' he claims."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. How To Buy -->
+    <section id="buy" class="py-16 md:py-32 bg-[#13223f] text-black border-b-8 border-black relative overflow-hidden">
+        <!-- Dot Matrix Background -->
+        <div class="absolute inset-0 bg-black opacity-10"
+            style="background-image: radial-gradient(circle, #fff 3px, transparent 3px); background-size: 40px 40px;">
+        </div>
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <h2 class="text-5xl md:text-7xl lg:text-[6rem] text-center mb-24 drop-shadow-[5px_5px_0_rgba(0,0,0,1)] text-[#cca43b]">
+                <span class="underline decoration-wavy decoration-[#cca43b] border-black">HOW TO BAG WORK</span>
+            </h2>
+            <div class="grid md:grid-cols-3 gap-6 md:p-10 lg:gap-12">
+                <div class="comic-card p-6 md:p-10 bg-white flex flex-col items-center text-center" data-aos="zoom-in"
+                    data-aos-duration="600">
+                    <div
+                        class="w-24 h-24 bg-[#cca43b] rounded-full border-4 border-black flex items-center justify-center text-4xl mb-6 shadow-[4px_4px_0_rgba(0,0,0,1)]">
+                        1</div>
+                    <h3 class="text-3xl lg:text-4xl mb-4 uppercase">LOAD WALLET</h3>
+                    <p class="text-xl font-bold text-gray-600 leading-relaxed">Get some SOL in your Phantom wallet. If you don't know how, ask a bagworker in the trenches.</p>
+                </div>
+                <div class="comic-card p-6 md:p-10 bg-white flex flex-col items-center text-center" data-aos="zoom-in"
+                    data-aos-duration="600" data-aos-delay="150">
+                    <div
+                        class="w-24 h-24 bg-[#b0d0e0] rounded-full border-4 border-black flex items-center justify-center text-4xl mb-6 shadow-[4px_4px_0_rgba(0,0,0,1)]">
+                        2</div>
+                    <h3 class="text-3xl lg:text-4xl mb-4 uppercase">SWAP FOR CLIVE</h3>
+                    <p class="text-xl font-bold text-gray-600 leading-relaxed">Connect to Jupiter or Raydium. Paste the official $CLIVE CA (HEU5...DoiA). Set slippage to 'No Jeeting'.</p>
+                </div>
+                <div class="comic-card p-6 md:p-10 bg-white flex flex-col items-center text-center" data-aos="zoom-in"
+                    data-aos-duration="600" data-aos-delay="300">
+                    <div
+                        class="w-24 h-24 bg-purple-200 rounded-full border-4 border-black flex items-center justify-center text-5xl mb-6 shadow-[4px_4px_0_rgba(0,0,0,1)]">
+                        🐱</div>
+                    <h3 class="text-3xl lg:text-4xl mb-4 uppercase">BAGWORK & HODL</h3>
+                    <p class="text-xl font-bold text-gray-600 leading-relaxed">Stay active in the trenches, keep putting in the work, and watch the chart build. Soon we get what we deserve.</p>
+                </div>
+            </div>
+
+            <div class="mt-20 text-center" data-aos="fade-up">
+                <div
+                    class="inline-block bg-white border-[6px] border-black rounded-3xl p-6 lg:p-6 md:p-10 shadow-[8px_8px_0_rgba(0,0,0,1)] transform hover:scale-105 transition-transform duration-300">
+                    <p class="text-2xl font-bold uppercase mb-4 text-gray-500">Official Contract Address</p>
+                    <div class="flex items-center gap-4 bg-gray-100 p-4 rounded-xl border-4 border-black">
+                        <code
+                            class="text-xl md:text-3xl text-purple-600 break-all select-all font-mono">HEU5mPDm5jCyn4AjQKjvWuvttACKvitgpAdwfmu2DoiA</code>
+                        <button class="btn-main px-4 py-2 text-2xl"
+                            onclick="navigator.clipboard.writeText('HEU5mPDm5jCyn4AjQKjvWuvttACKvitgpAdwfmu2DoiA'); alert('CA Copied! Lock in!')">COPY</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. External Links / Socials -->
+    <section class="py-16 md:py-32 bg-black text-white border-b-8 border-black relative overflow-hidden">
+        <!-- Elegant subtle glowing orb & Starfield -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_rgba(255,255,255,0.03)_1px,_transparent_1px)]"
+            style="background-size: 24px 24px;"></div>
+        <div
+            class="absolute top-0 right-0 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen animate-pulse">
+        </div>
+        <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-[#cca43b]/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen animate-pulse"
+            style="animation-delay: 2s;">
+        </div>
+
+        <div class="container mx-auto px-6 text-center max-w-7xl relative z-10">
+            <h2 class="text-5xl md:text-[5rem] lg:text-[7rem] mb-4 bg-gradient-to-br from-yellow-300 via-yellow-400 to-[#cca43b] text-transparent bg-clip-text bangers tracking-widest leading-none drop-shadow-2xl"
+                data-aos="zoom-in" data-aos-duration="1000">JOIN THE BAG WORKERS
+            </h2>
+            <p class="text-xl lg:text-3xl text-white marker mb-24 font-bold" data-aos="fade-up" data-aos-delay="200">
+                Our time is coming. HODL and work for your bags.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:p-8 lg:gap-6 md:p-10 relative px-4">
+                <!-- Twitter -->
+                <a href="https://x.com/clive_99/status/2071261453080834512?s=46" target="_blank" data-aos="fade-up" data-aos-delay="0"
+                    class="group relative h-40 md:h-56 rounded-[2.5rem] border border-white/10 bg-white/5 backdrop-blur-xl overflow-hidden transform hover:-translate-y-4 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_40px_rgba(29,161,242,0.3)] hover:border-[#1DA1F2]/50">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#1DA1F2]/20 via-[#1DA1F2]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent">
+                    </div>
+                    <div
+                        class="absolute inset-0 flex flex-col items-center justify-center transition-transform duration-500">
+                        <div
+                            class="w-20 h-20 mb-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shadow-inner group-hover:scale-110 group-hover:bg-[#1DA1F2]/20 transition-all duration-500">
+                            <span
+                                class="text-4xl drop-shadow-[0_0_15px_rgba(29,161,242,0.8)] filter grayscale group-hover:grayscale-0 transition-all duration-500">🐦</span>
+                        </div>
+                        <span
+                            class="text-2xl lg:text-3xl font-bold font-sans text-white group-hover:text-[#cca43b] tracking-widest transition-colors duration-300">TWITTER</span>
+                    </div>
+                </a>
+
+                <!-- Telegram -->
+                <a href="https://t.me/thebagworkers" target="_blank" data-aos="fade-up" data-aos-delay="150"
+                    class="group relative h-40 md:h-56 rounded-[2.5rem] border border-white/10 bg-white/5 backdrop-blur-xl overflow-hidden transform hover:-translate-y-4 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_40px_rgba(0,136,204,0.3)] hover:border-[#0088cc]/50 lg:-translate-y-6">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#0088cc]/20 via-[#0088cc]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent">
+                    </div>
+                    <div
+                        class="absolute inset-0 flex flex-col items-center justify-center transition-transform duration-500">
+                        <div
+                            class="w-20 h-20 mb-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shadow-inner group-hover:scale-110 group-hover:bg-[#0088cc]/20 transition-all duration-500">
+                            <span
+                                class="text-4xl drop-shadow-[0_0_15px_rgba(0,136,204,0.8)] filter grayscale group-hover:grayscale-0 transition-all duration-500">✈️</span>
+                        </div>
+                        <span
+                            class="text-2xl lg:text-3xl font-bold font-sans text-white group-hover:text-[#cca43b] tracking-widest transition-colors duration-300">TELEGRAM</span>
+                    </div>
+                </a>
+
+                <!-- Dexscreener -->
+                <a href="https://dexscreener.com/solana/HEU5mPDm5jCyn4AjQKjvWuvttACKvitgpAdwfmu2DoiA" target="_blank" data-aos="fade-up" data-aos-delay="300"
+                    class="group relative h-40 md:h-56 rounded-[2.5rem] border border-white/10 bg-white/5 backdrop-blur-xl overflow-hidden transform hover:-translate-y-4 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] shadow-[0_8px_32px_rgba(0,0,0,0.5)] hover:shadow-[0_20px_40px_rgba(204,164,59,0.3)] hover:border-[#cca43b]/50">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-t from-[#cca43b]/20 via-[#cca43b]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    </div>
+                    <div
+                        class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent">
+                    </div>
+                    <div
+                        class="absolute inset-0 flex flex-col items-center justify-center transition-transform duration-500">
+                        <div
+                            class="w-20 h-20 mb-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shadow-inner group-hover:scale-110 group-hover:bg-[#cca43b]/20 transition-all duration-500">
+                            <span
+                                class="text-4xl drop-shadow-[0_0_15px_rgba(204,164,59,0.8)] filter grayscale group-hover:grayscale-0 transition-all duration-500">📈</span>
+                        </div>
+                        <span
+                            class="text-2xl lg:text-3xl font-bold font-sans text-white group-hover:text-[#cca43b] tracking-widest transition-colors duration-300">DEXSCREENER</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. FAQ Accordion -->
+    <section class="py-16 md:py-32 bg-[#fafafa] text-black border-y-8 border-black">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-5xl md:text-7xl text-center mb-20 drop-shadow-[3px_3px_0_rgba(0,0,0,0.2)]"
+                data-aos="fade-down">TRENCH WISDOM (FAQ)
+            </h2>
+            <div class="space-y-6">
+                <!-- FAQ 1 -->
+                <div data-aos="fade-left" data-aos-delay="0"
+                    class="comic-card border-[5px] border-black rounded-2xl overflow-hidden shadow-[8px_8px_0_rgba(0,0,0,1)] transition-all hover:scale-[1.02] transform">
+                    <button @click="faqOpen === 1 ? faqOpen = null : faqOpen = 1"
+                        class="w-full p-6 md:p-8 text-left text-3xl font-bold flex justify-between items-center bg-[#cca43b] text-white transition-colors"
+                        :class="faqOpen === 1 ? 'bg-[#b58f33]' : 'hover:bg-[#b58f33]'">
+                        Is this a rug?
+                        <span
+                            class="text-4xl bangers bg-white border-4 border-black w-12 h-12 flex items-center justify-center rounded-full shadow-[4px_4px_0_rgba(0,0,0,1)] text-black transition-transform duration-300"
+                            :class="faqOpen === 1 ? 'rotate-180' : ''" x-text="faqOpen === 1 ? '-' : '+'"></span>
+                    </button>
+                    <div x-show="faqOpen === 1" x-collapse>
+                        <div
+                            class="p-6 md:p-8 text-2xl font-bold bg-white border-t-[5px] border-black text-gray-700 leading-relaxed shadow-inner">
+                            <span class="typing marker text-xl text-black">No, rugs are for houses. The trenches are for bagworkers. The LP is burned, contract is verified, and we work for our bags.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div data-aos="fade-right" data-aos-delay="100"
+                    class="comic-card border-[5px] border-black rounded-2xl overflow-hidden shadow-[8px_8px_0_rgba(0,0,0,1)] transition-all hover:scale-[1.02] transform">
+                    <button @click="faqOpen === 2 ? faqOpen = null : faqOpen = 2"
+                        class="w-full p-6 md:p-8 text-left text-3xl font-bold flex justify-between items-center bg-[#b0d0e0] text-black transition-colors"
+                        :class="faqOpen === 2 ? 'bg-[#97bdcf]' : 'hover:bg-[#97bdcf]'">
+                        Who are the Bag Workers?
+                        <span
+                            class="text-4xl bangers bg-white border-4 border-black w-12 h-12 flex items-center justify-center rounded-full shadow-[4px_4px_0_rgba(0,0,0,1)] text-black transition-transform duration-300"
+                            :class="faqOpen === 2 ? 'rotate-180' : ''" x-text="faqOpen === 2 ? '-' : '+'"></span>
+                    </button>
+                    <div x-show="faqOpen === 2" x-collapse>
+                        <div
+                            class="p-6 md:p-8 text-2xl font-bold bg-white border-t-[5px] border-black text-gray-700 leading-relaxed shadow-inner">
+                            <span class="typing marker text-xl text-black">We are the average trenchers who stay active, hold our bags, and fight against the turbo jeets. We don't get shaken out.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div data-aos="fade-left" data-aos-delay="200"
+                    class="comic-card border-[5px] border-black rounded-2xl overflow-hidden shadow-[8px_8px_0_rgba(0,0,0,1)] transition-all hover:scale-[1.02] transform">
+                    <button @click="faqOpen === 3 ? faqOpen = null : faqOpen = 3"
+                        class="w-full p-6 md:p-8 text-left text-3xl font-bold flex justify-between items-center bg-[#e8c547] text-black transition-colors"
+                        :class="faqOpen === 3 ? 'bg-[#cca43b]' : 'hover:bg-[#cca43b]'">
+                        Will Clive hit a billion?
+                        <span
+                            class="text-4xl bangers bg-white border-4 border-black w-12 h-12 flex items-center justify-center rounded-full shadow-[4px_4px_0_rgba(0,0,0,1)] text-black transition-transform duration-300"
+                            :class="faqOpen === 3 ? 'rotate-180' : ''" x-text="faqOpen === 3 ? '-' : '+'"></span>
+                    </button>
+                    <div x-show="faqOpen === 3" x-collapse>
+                        <div
+                            class="p-6 md:p-8 text-2xl font-bold bg-white border-t-[5px] border-black text-gray-700 leading-relaxed shadow-inner">
+                            <span class="typing marker text-xl text-black">Ansem will hit a billion and Clive will be right up there with him. Read the room, hold on, and do the work!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Final CTA Strip -->
+    <section
+        class="py-20 md:py-40 bg-gradient-to-br from-[#cca43b] via-[#e8c547] to-[#cca43b] text-black border-y-8 border-black relative overflow-hidden flex items-center justify-center min-h-[70vh]">
+        <!-- Elegant, Simple Background Elements -->
+        <div class="absolute inset-0 pointer-events-none"
+            style="background-image: radial-gradient(rgba(0,0,0,0.05) 2px, transparent 2px); background-size: 30px 30px;">
+        </div>
+        <div
+            class="absolute left-0 top-0 w-[600px] h-[600px] bg-white rounded-full blur-[150px] opacity-40 mix-blend-overlay animate-pulse">
+        </div>
+        <div class="absolute right-0 bottom-0 w-[600px] h-[600px] bg-white rounded-full blur-[150px] opacity-40 mix-blend-overlay animate-pulse"
+            style="animation-delay: 2s;"></div>
+
+        <div class="container mx-auto px-6 text-center relative z-10 flex flex-col items-center max-w-4xl">
+            <h2 class="text-5xl md:text-[7rem] lg:text-[8rem] mb-6 drop-shadow-[5px_5px_0_rgba(255,255,255,1)] text-black leading-none bangers tracking-wide"
+                data-aos="fade-up" data-aos-duration="1000">
+                LOCK ALL IN <br />WITH CLIVE.
+            </h2>
+            <p class="text-2xl lg:text-3xl font-bold font-sans text-gray-800 mb-14 drop-shadow-sm opacity-90 marker italic"
+                data-aos="fade-up" data-aos-delay="150">
+                "The KOLs and the Bagworkers have come together. Let's get to work!"
+            </p>
+
+            <div data-aos="zoom-in" data-aos-delay="300" class="relative group mt-6">
+                <!-- Outer Glow -->
+                <div
+                    class="absolute -inset-2 bg-black rounded-full blur-xl opacity-30 group-hover:opacity-60 transition duration-500">
+                </div>
+                <!-- Button -->
+                <a href="#buy"
+                    class="relative px-10 md:px-16 lg:px-24 py-6 md:py-8 lg:py-10 text-3xl md:text-[2.5rem] lg:text-[3.5rem] bg-black text-white rounded-full hover:bg-white hover:text-black border-8 border-black transition-all duration-300 transform hover:-translate-y-2 shadow-[10px_10px_0_rgba(0,0,0,1)] hover:shadow-[0px_0px_0_rgba(0,0,0,1)] bangers tracking-widest inline-flex items-center gap-4 group-hover:scale-105">
+                    LOCK IN NOW
+                    <svg xmlns="http://www.w3.org/MCCR2000"
+                        class="w-10 h-10 transform group-hover:translate-x-2 transition-transform" fill="none"
+                        viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3"
+                            d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. Footer -->
+    <footer class="bg-black text-white py-12 md:py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[#13223f] opacity-20 pointer-events-none"
+            style="background-image: radial-gradient(circle, #cca43b 1px, transparent 1px); background-size: 20px 20px;">
+        </div>
+        <div class="container mx-auto px-6 relative z-10 max-w-7xl">
+            <div class="grid md:grid-cols-4 gap-8 md:gap-16 mb-16">
+                <div class="md:col-span-1">
+                    <h3 class="text-5xl mb-6 text-[#cca43b] drop-shadow-[2px_2px_0_rgba(27,43,72,1)]">$CLIVE</h3>
+                    <p class="opacity-80 marker text-2xl text-gray-400">The year where KOLs and Bagworkers fight side-by-side.</p>
+                </div>
+                <div>
+                    <h4
+                        class="text-2xl font-black mb-6 uppercase text-[#cca43b] tracking-widest border-b-2 border-gray-800 pb-2 inline-block">
+                        LINKS</h4>
+                    <ul class="space-y-4 font-bold text-xl">
+                        <li><a href="https://solscan.io/token/HEU5mPDm5jCyn4AjQKjvWuvttACKvitgpAdwfmu2DoiA" target="_blank"
+                                class="hover:text-[#cca43b] hover:translate-x-2 transition-transform inline-block font-sans">Solscan
+                                →</a></li>
+                        <li><a href="https://www.dextools.io/app/en/solana/pair-explorer/HEU5mPDm5jCyn4AjQKjvWuvttACKvitgpAdwfmu2DoiA" target="_blank"
+                                class="hover:text-[#cca43b] hover:translate-x-2 transition-transform inline-block font-sans">Dextools
+                                →</a></li>
+                        <li><a href="https://dexscreener.com/solana/HEU5mPDm5jCyn4AjQKjvWuvttACKvitgpAdwfmu2DoiA" target="_blank"
+                                class="hover:text-[#cca43b] hover:translate-x-2 transition-transform inline-block font-sans">Dexscreener
+                                →</a></li>
+                    </ul>
+                </div>
+                <div class="md:col-span-2">
+                    <h4
+                        class="text-2xl font-black mb-6 uppercase text-red-500 tracking-widest border-b-2 border-red-900 pb-2 inline-block">
+                        DISCLAIMER (THE LAWYER STUFF)</h4>
+                    <p class="text-sm lg:text-base font-bold text-gray-500 leading-loose">
+                        $CLIVE is a meme coin with no intrinsic value or expectation of financial return. There is no formal team or roadmap. The coin is completely useless and for entertainment purposes only. Do not invest money you can't afford to lose. Good times are coming to those who know how to HODL and work for their bags. Yours Truly, Kawaii ❤️
+                    </p>
+                </div>
+            </div>
+            <div class="text-center pt-12 border-t-[3px] border-white/10 flex flex-col items-center">
+                <p class="text-3xl marker text-gray-400 mb-4">MADE WITH <span
+                        class="text-red-500 animate-pulse inline-block">❤️</span> BY THE BAG WORKERS</p>
+                <p class="text-sm font-bold text-gray-700 uppercase tracking-widest">© 2026 CLIVE. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div x-show="lightbox" x-transition.opacity
+        class="fixed inset-0 z-[100] bg-black/95 flex items-center justify-center p-6 backdrop-blur-sm"
+        @click="lightbox = false" style="display: none;">
+        <div class="relative max-w-5xl w-full" @click.stop>
+            <img :src="imgSource"
+                class="w-full comic-card border-[8px] bg-white rounded-3xl shadow-[0_0_50px_rgba(255,255,63,0.3)]">
+            <button
+                class="absolute -top-16 right-0 text-white text-6xl hover:text-yellow-300 transition-colors drop-shadow-[2px_2px_0_rgba(0,0,0,1)]"
+                @click="lightbox = false">&times;</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100,
+            easing: 'ease-out-cubic'
+        });
+
+        // Elegant Smooth Scrolling With Offset & Active state
+        document.addEventListener("DOMContentLoaded", () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+            const headerOffset = 100;
+
+            // Click Effect -> Smooth Scroll
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (!targetId || targetId === '#') return;
+
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        e.preventDefault();
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Scroll Observer -> Manage Active Class Elegantly
+            window.addEventListener('scroll', () => {
+                let currentSection = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    // Trigger active state when section gets near top
+                    if (pageYOffset >= (sectionTop - headerOffset - 100)) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Persistent Typing Effect: Re-triggers whenever element becomes visible (e.g., FAQ opened)
+        document.querySelectorAll('.typing').forEach(el => {
+            const fullText = el.innerText;
+            el.innerText = '';
+            let timer = null;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Clear existing timer and reset text to start fresh
+                        clearInterval(timer);
+                        el.innerText = '';
+                        let i = 0;
+
+                        // Small delay to let the opening animation (like x-collapse) settle
+                        setTimeout(() => {
+                            timer = setInterval(() => {
+                                if (i < fullText.length) {
+                                    el.innerText += fullText.charAt(i);
+                                    i++;
+                                } else {
+                                    clearInterval(timer);
+                                }
+                            }, 25);
+                        }, 100);
+                    } else {
+                        // Clean up when hidden
+                        clearInterval(timer);
+                        el.innerText = '';
+                    }
+                });
+            }, { threshold: 0.01 });
+            observer.observe(el);
+        });
+
+        // Dexscreener API Integration
+        async function fetchTokenStats() {
+            try {
+                const response = await fetch('https://api.dexscreener.com/latest/dex/tokens/HEU5mPDm5jCyn4AjQKjvWuvttACKvitgpAdwfmu2DoiA');
+                const data = await response.json();
+                if (data.pairs && data.pairs.length > 0) {
+                    const pair = data.pairs[0];
+                    const price = parseFloat(pair.priceUsd);
+                    const mcap = parseFloat(pair.fdv);
+                    
+                    document.getElementById('stat-price').innerText = price < 0.01 ? '$' + price.toFixed(8) : '$' + price.toFixed(4);
+                    
+                    if (mcap >= 1000000) {
+                        document.getElementById('stat-mcap').innerText = '$' + (mcap / 1000000).toFixed(2) + 'M';
+                    } else if (mcap >= 1000) {
+                        document.getElementById('stat-mcap').innerText = '$' + (mcap / 1000).toFixed(2) + 'K';
+                    } else {
+                        document.getElementById('stat-mcap').innerText = '$' + mcap.toFixed(2);
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to fetch stats from Dexscreener:', err);
+            }
+        }
+        
+        fetchTokenStats();
+        setInterval(fetchTokenStats, 30000); // Update every 30s
+
+        // Meme Generator Logic
+        const memeCanvas = document.getElementById('memeCanvas');
+        const memeCtx = memeCanvas.getContext('2d');
+        let memeTemplateImg = new Image();
+        if (window.location.protocol !== 'file:') {
+            memeTemplateImg.crossOrigin = 'anonymous';
+        }
+        let customMemeImg = null;
+        let memeStickers = [];
+        let selectedStickerIndex = null;
+        let isDraggingSticker = false;
+        let dragStickerOffsetX = 0;
+        let dragStickerOffsetY = 0;
+
+        // Default template is Clive Logo
+        setMemeTemplate('logo');
+
+        function setMemeTemplate(type) {
+            customMemeImg = null;
+            memeTemplateImg.onload = () => {
+                drawMeme();
+            };
+            
+            let newSrc = '';
+            if (type === 'logo') {
+                newSrc = 'images/clive.jpg';
+            } else if (type === 'hero') {
+                newSrc = 'images/hero.jpg';
+            } else if (type === 'hero2') {
+                newSrc = 'images/hero2.jpg';
+            }
+            memeTemplateImg.src = newSrc;
+
+            // Handle cached images
+            if (memeTemplateImg.complete) {
+                drawMeme();
+            }
+        }
+
+        function uploadCustomTemplate(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    customMemeImg = new Image();
+                    customMemeImg.onload = () => {
+                        drawMeme();
+                    };
+                    customMemeImg.src = e.target.result;
+                    if (customMemeImg.complete) {
+                        drawMeme();
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function addMemeSticker(emoji) {
+            const size = 80;
+            const x = memeCanvas.width / 2;
+            const y = memeCanvas.height / 2;
+            memeStickers.push({
+                emoji: emoji,
+                x: x,
+                y: y,
+                size: size,
+                rotation: 0
+            });
+            selectedStickerIndex = memeStickers.length - 1;
+            showStickerPanel(emoji, size, 0);
+            drawMeme();
+        }
+
+        function showStickerPanel(emoji, size, rotation) {
+            document.getElementById('stickerEditorPanel').classList.remove('hidden');
+            document.getElementById('stickerHelperText').classList.remove('hidden');
+            document.getElementById('selectedStickerEmoji').innerText = emoji;
+            document.getElementById('stickerSizeRange').value = size;
+            document.getElementById('stickerSizeVal').innerText = size + 'px';
+            document.getElementById('stickerRotateRange').value = rotation;
+            document.getElementById('stickerRotateVal').innerText = rotation + '°';
+        }
+
+        function deselectSticker() {
+            selectedStickerIndex = null;
+            document.getElementById('stickerEditorPanel').classList.add('hidden');
+            document.getElementById('stickerHelperText').classList.add('hidden');
+            drawMeme();
+        }
+
+        function deleteSelectedSticker() {
+            if (selectedStickerIndex !== null) {
+                memeStickers.splice(selectedStickerIndex, 1);
+                deselectSticker();
+            }
+        }
+
+        function updateStickerProperties() {
+            if (selectedStickerIndex !== null) {
+                const size = parseInt(document.getElementById('stickerSizeRange').value);
+                const rotation = parseInt(document.getElementById('stickerRotateRange').value);
+                memeStickers[selectedStickerIndex].size = size;
+                memeStickers[selectedStickerIndex].rotation = rotation;
+                document.getElementById('stickerSizeVal').innerText = size + 'px';
+                document.getElementById('stickerRotateVal').innerText = rotation + '°';
+                drawMeme();
+            }
+        }
+
+        function clearMemeCanvas() {
+            document.getElementById('topText').value = '';
+            document.getElementById('bottomText').value = '';
+            memeStickers = [];
+            deselectSticker();
+            drawMeme();
+        }
+
+        function drawMeme() {
+            // 1. Draw Image Template
+            const activeImg = customMemeImg || memeTemplateImg;
+            if (activeImg.complete) {
+                memeCtx.clearRect(0, 0, memeCanvas.width, memeCanvas.height);
+                memeCtx.drawImage(activeImg, 0, 0, memeCanvas.width, memeCanvas.height);
+            } else {
+                memeCtx.fillStyle = '#0a111e';
+                memeCtx.fillRect(0, 0, memeCanvas.width, memeCanvas.height);
+            }
+
+            // 2. Draw Stickers
+            memeStickers.forEach((sticker, index) => {
+                memeCtx.save();
+                memeCtx.translate(sticker.x, sticker.y);
+                memeCtx.rotate((sticker.rotation * Math.PI) / 180);
+                
+                // Set text styling for emoji
+                memeCtx.font = `${sticker.size}px Arial`;
+                memeCtx.textAlign = 'center';
+                memeCtx.textBaseline = 'middle';
+                
+                // Draw selection highlight if selected
+                if (index === selectedStickerIndex) {
+                    memeCtx.shadowColor = 'rgba(251, 191, 36, 0.8)';
+                    memeCtx.shadowBlur = 15;
+                    // Draw a dashed selection border
+                    memeCtx.strokeStyle = '#cca43b';
+                    memeCtx.lineWidth = 3;
+                    memeCtx.strokeRect(-sticker.size/2 - 10, -sticker.size/2 - 10, sticker.size + 20, sticker.size + 20);
+                }
+                
+                // If the emoji is laser eyes, draw custom glowing red circles
+                if (sticker.emoji === '🔴') {
+                    memeCtx.fillStyle = '#ff0000';
+                    memeCtx.shadowColor = '#ff0000';
+                    memeCtx.shadowBlur = 20;
+                    memeCtx.beginPath();
+                    memeCtx.arc(-20, 0, sticker.size / 4, 0, Math.PI * 2);
+                    memeCtx.arc(20, 0, sticker.size / 4, 0, Math.PI * 2);
+                    memeCtx.fill();
+                } else {
+                    memeCtx.fillText(sticker.emoji, 0, 0);
+                }
+                
+                memeCtx.restore();
+            });
+
+            // 3. Draw Top and Bottom Texts
+            const topTextVal = document.getElementById('topText').value.toUpperCase();
+            const bottomTextVal = document.getElementById('bottomText').value.toUpperCase();
+
+            memeCtx.save();
+            memeCtx.font = 'bold 48px Impact, Bangers, Comic Neue, Arial';
+            memeCtx.fillStyle = 'white';
+            memeCtx.strokeStyle = 'black';
+            memeCtx.lineWidth = 6;
+            memeCtx.textAlign = 'center';
+
+            if (topTextVal) {
+                memeCtx.textBaseline = 'top';
+                memeCtx.strokeText(topTextVal, memeCanvas.width / 2, 30);
+                memeCtx.fillText(topTextVal, memeCanvas.width / 2, 30);
+            }
+
+            if (bottomTextVal) {
+                memeCtx.textBaseline = 'bottom';
+                memeCtx.strokeText(bottomTextVal, memeCanvas.width / 2, memeCanvas.height - 30);
+                memeCtx.fillText(bottomTextVal, memeCanvas.width / 2, memeCanvas.height - 30);
+            }
+            memeCtx.restore();
+        }
+
+        // Mouse & Touch Interaction for dragging stickers
+        function getCanvasCoordinates(e) {
+            const rect = memeCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            // scale to internal size (600x600)
+            const x = ((clientX - rect.left) / rect.width) * memeCanvas.width;
+            const y = ((clientY - rect.top) / rect.height) * memeCanvas.height;
+            return { x, y };
+        }
+
+        function handleStart(e) {
+            const pos = getCanvasCoordinates(e);
+            
+            // Search in reverse order to select top sticker first
+            let clickedSticker = -1;
+            for (let i = memeStickers.length - 1; i >= 0; i--) {
+                const s = memeStickers[i];
+                const dist = Math.sqrt((pos.x - s.x)**2 + (pos.y - s.y)**2);
+                const hitLimit = Math.max(s.size / 2, 30);
+                if (dist <= hitLimit) {
+                    clickedSticker = i;
+                    break;
+                }
+            }
+
+            if (clickedSticker !== -1) {
+                e.preventDefault();
+                selectedStickerIndex = clickedSticker;
+                isDraggingSticker = true;
+                dragStickerOffsetX = pos.x - memeStickers[selectedStickerIndex].x;
+                dragStickerOffsetY = pos.y - memeStickers[selectedStickerIndex].y;
+                showStickerPanel(
+                    memeStickers[clickedSticker].emoji,
+                    memeStickers[clickedSticker].size,
+                    memeStickers[clickedSticker].rotation
+                );
+                drawMeme();
+            } else {
+                deselectSticker();
+            }
+        }
+
+        function handleMove(e) {
+            if (isDraggingSticker && selectedStickerIndex !== null) {
+                e.preventDefault();
+                const pos = getCanvasCoordinates(e);
+                memeStickers[selectedStickerIndex].x = pos.x - dragStickerOffsetX;
+                memeStickers[selectedStickerIndex].y = pos.y - dragStickerOffsetY;
+                drawMeme();
+            }
+        }
+
+        function handleEnd() {
+            isDraggingSticker = false;
+        }
+
+        memeCanvas.addEventListener('mousedown', handleStart);
+        memeCanvas.addEventListener('mousemove', handleMove);
+        window.addEventListener('mouseup', handleEnd);
+
+        memeCanvas.addEventListener('touchstart', handleStart, { passive: false });
+        memeCanvas.addEventListener('touchmove', handleMove, { passive: false });
+        window.addEventListener('touchend', handleEnd);
+
+        function downloadMeme() {
+            try {
+                const prevSelected = selectedStickerIndex;
+                selectedStickerIndex = null;
+                drawMeme();
+
+                const link = document.createElement('a');
+                link.download = 'clive_bagworker_meme.png';
+                link.href = memeCanvas.toDataURL('image/png');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                selectedStickerIndex = prevSelected;
+                drawMeme();
+            } catch (err) {
+                console.error("Meme download failed:", err);
+                alert("Canvas export failed! If you are opening index.html directly from your folder (via file://), your browser restricts canvas downloads. Please upload a custom template or run the site via a local web server (like Live Server or localhost) to enable direct downloads.");
+            }
+        }
+    </script>
+</body>
+
+</html>
